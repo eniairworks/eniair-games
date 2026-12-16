@@ -106,7 +106,9 @@ function terrainHeight(x,z){
   const r=Math.hypot(x,z);
   let h=(fbm(x*0.006+7,z*0.006+3)-0.55)*95 + Math.max(0,r-260)*0.16 - 6;
   const t=THREE.MathUtils.smoothstep(dist, ROAD_W*1.7, 62);
-  return THREE.MathUtils.lerp(s.p.y-0.35, h, t);
+  let out=THREE.MathUtils.lerp(s.p.y-0.35, h, t);
+  if(dist<30) out=Math.min(out, s.p.y-0.3+Math.max(0,dist-8)*0.10);
+  return out;
 }
 {
   const SIZE=980, N=190;
@@ -231,7 +233,7 @@ scatter('assets/pine.glb',240,9,'y',13);
 loader.load('assets/pine.glb',g=>{
   const base=normalize(g.scene,9,'y');
   for(let i=0;i<SEG;i+=9){
-    const s=samples[i],k=(i/9)%2?1:-1,off=14+((i*37)%26);
+    const s=samples[i],k=(i/9)%2?1:-1,off=18+((i*37)%26);
     const x=s.p.x+s.side.x*off*k,z=s.p.z+s.side.z*off*k;
     const o=base.clone(); o.position.set(x,terrainHeight(x,z)-0.1,z);
     o.rotation.y=i; o.scale.setScalar(0.8+((i*13)%50)/60); scene.add(o);
