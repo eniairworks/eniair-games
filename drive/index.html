@@ -340,14 +340,14 @@ function physics(dt){
   const near=nearestSample(state.pos.x,state.pos.z);
   const lateral=(state.pos.x-near.s.p.x)*near.s.side.x+(state.pos.z-near.s.p.z)*near.s.side.z;
   const railAt=ROAD_W/2-0.55;
-  if(Math.abs(lateral)>railAt && Math.abs(lateral)<railAt+2.2 && state.grounded){
+  if(Math.abs(lateral)>railAt && Math.abs(lateral)<railAt+3.5){
     const push=(Math.abs(lateral)-railAt)*Math.sign(lateral);
     state.pos.x-=near.s.side.x*push; state.pos.z-=near.s.side.z*push;
     const vN=state.vel.dot(near.s.side);
     if(Math.sign(vN)===Math.sign(lateral)){
       state.vel.addScaledVector(near.s.side,-vN*1.35);
       state.vel.multiplyScalar(0.86);
-      state.rollV+=Math.sign(lateral)*0.7;
+      state.rollV+=Math.sign(lateral)*0.3;
     }
   }
 
