@@ -349,6 +349,12 @@ function physics(dt){
       state.vel.multiplyScalar(0.86);
       state.rollV+=Math.sign(lateral)*0.3;
     }
+    // scrape turns the nose back along the road instead of stabbing the rail
+    const roadHeading=Math.atan2(near.s.t.x,near.s.t.z);
+    let dh=roadHeading-state.heading;
+    while(dh>Math.PI)dh-=Math.PI*2; while(dh<-Math.PI)dh+=Math.PI*2;
+    if(Math.abs(dh)>Math.PI/2) dh+=dh>0?-Math.PI:Math.PI;
+    state.heading+=dh*Math.min(1,dt*3.2);
   }
 
   // vertical: gravity, ground contact, crests launch the car
